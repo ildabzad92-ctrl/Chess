@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171a21">
+  <title>Chess Platform | شطرنج آنلاین</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+  <div class="brand">♟ CHESS</div>
+
+  <nav class="main-nav">
+
+    <div class="nav-item">
+      <button>پازل</button>
+      <div class="dropdown">
+        <a href="/puzzles.html">پازل</a>
+        <a href="/storm.html">پازل استورم</a>
+        <a href="/racer.html">پازل ریسر</a>
+        <a href="/puzzle-stats.html">آمار پازل</a>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <button>تحلیل بازی</button>
+      <div class="dropdown">
+        <a href="/analysis.html">تحلیل بازی‌ها</a>
+        <a href="/mistakes.html">اشتباهات بازی‌ها</a>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <button>گشایش</button>
+      <div class="dropdown">
+        <a href="/openings.html">گشایش‌ها و شاخه‌ها</a>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <button>مهره‌چینی</button>
+      <div class="dropdown">
+        <a href="/editor.html">مهره‌چینی صفحه</a>
+      </div>
+    </div>
+
+  </nav>
+
+  <div class="user-actions">
+    <a href="/login.html">ورود</a>
+    <a href="/register.html" class="register">ثبت‌نام</a>
+    <a href="/profile.html">پروفایل</a>
+    <a href="/notifications.html">🔔</a>
+  </div>
+
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h1>شطرنج آنلاین</h1>
+    <p>با بازیکنان سراسر جهان رقابت کن!</p>
+  </section>
+
+  <section class="play-section">
+
+    <h2>انتخاب زمان مسابقه</h2>
+
+    <div class="time-grid">
+
+      <button data-time="1+0">۱+۰</button>
+      <button data-time="1+20">۱+۲۰</button>
+      <button data-time="5+0">۵+۰</button>
+      <button data-time="10+1">۱۰+۱</button>
+
+      <button data-time="10+10">۱۰+۱۰</button>
+      <button data-time="10+30">۱۰+۳۰</button>
+      <button data-time="15+10">۱۵+۱۰</button>
+
+      <button data-time="30+0">۳۰+۰</button>
+      <button data-time="30+30">۳۰+۳۰</button>
+
+      <button id="customTime">زمان دلخواه</button>
+
+    </div>
+
+    <button id="findMatch" class="primary">
+      شروع بازی آنلاین
+    </button>
+
+    <div class="secondary-actions">
+
+      <a href="/bot.html">🤖 بازی با ربات</a>
+
+      <a href="/friends.html">👥 بازی با دوستان</a>
+
+    </div>
+
+    <p id="matchStatus">یک زمان انتخاب کن.</p>
+
+  </section>
+
+  <section class="features">
+
+    <h2>امکانات سایت</h2>
+
+    <div class="feature-grid">
+
+      <a href="/puzzles.html">♟ پازل</a>
+      <a href="/analysis.html">📊 تحلیل بازی</a>
+      <a href="/openings.html">📚 گشایش‌ها</a>
+      <a href="/editor.html">♜ مهره‌چینی</a>
+      <a href="/profile.html">👤 پروفایل</a>
+      <a href="/search.html">🔎 جست‌وجوی بازیکن</a>
+      <a href="/settings.html">⚙ تنظیمات</a>
+
+    </div>
+
+  </section>
+
+  <section class="daily-performance">
+
+    <h2>عملکرد روزانه</h2>
+
+    <div class="stats-grid">
+
+      <div>
+        <span>بازی‌های امروز</span>
+        <strong id="todayGames">۰</strong>
+      </div>
+
+      <div>
+        <span>بردها</span>
+        <strong id="todayWins">۰</strong>
+      </div>
+
+      <div>
+        <span>بهترین ریتینگ</span>
+        <strong id="bestRating">۱۰۰۰</strong>
+      </div>
+
+      <div>
+        <span>رکورد پازل</span>
+        <strong id="bestPuzzle">۰</strong>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<script src="/js/home.js"></script>
+
+</body>
+</html>

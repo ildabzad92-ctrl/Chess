@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پروفایل بازیکن | CHESS</title>
+  <link rel="stylesheet" href="/css/style.css">
+
+  <style>
+    .profile-container {
+      max-width: 1050px;
+      margin: 30px auto;
+      padding: 16px;
+    }
+
+    .profile-header,
+    .rating-card,
+    .stats-card,
+    .chart-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .avatar {
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--panel-light);
+      font-size: 38px;
+    }
+
+    .profile-id {
+      color: var(--muted);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .ratings-grid,
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .rating-card h3 {
+      margin-top: 0;
+    }
+
+    .rating-item,
+    .stat-item {
+      background: var(--panel-light);
+      padding: 16px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .rating-value {
+      display: block;
+      font-size: 25px;
+      font-weight: bold;
+      margin-top: 8px;
+      color: var(--accent);
+    }
+
+    .chart-area {
+      min-height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    #ratingChart {
+      width: 100%;
+      height: 230px;
+    }
+
+    .search-player {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .search-player input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+    }
+
+    .search-player button {
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+    }
+
+    @media (max-width: 600px) {
+      .profile-header {
+        align-items: flex-start;
+      }
+
+      .search-player {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/">♟ CHESS</a>
+  <div class="user-actions">
+    <a href="/">صفحه اصلی</a>
+  </div>
+</header>
+
+<main class="profile-container">
+
+  <h1>پروفایل بازیکن</h1>
+
+  <form class="search-player" id="playerSearchForm">
+    <input
+      id="playerSearchInput"
+      type="text"
+      placeholder="جستجوی آیدی بازیکن..."
+      autocomplete="off"
+    >
+    <button type="submit">جستجو</button>
+  </form>
+
+  <section class="profile-header">
+    <div class="avatar">♟</div>
+
+    <div>
+      <h2 id="playerName">بازیکن شطرنج</h2>
+      <p class="profile-id" id="playerId">@player</p>
+      <p id="memberSince">عضویت در سایت</p>
+    </div>
+  </section>
+
+  <section class="rating-card">
+    <h2>ریتینگ‌های من</h2>
+
+    <div class="ratings-grid">
+
+      <div class="rating-item">
+        Puzzle
+        <span class="rating-value" id="puzzleRating">1000</span>
+      </div>
+
+      <div class="rating-item">
+        Bullet
+        <span class="rating-value" id="bulletRating">1000</span>
+      </div>
+
+      <div class="rating-item">
+        Blitz
+        <span class="rating-value" id="blitzRating">1000</span>
+      </div>
+
+      <div class="rating-item">
+        Rapid
+        <span class="rating-value" id="rapidRating">1000</span>
+      </div>
+
+      <div class="rating-item">
+        Classical
+        <span class="rating-value" id="classicalRating">1000</span>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="chart-card">
+    <h2>نمودار تغییرات ریتینگ</h2>
+
+    <div class="chart-area">
+      <canvas id="ratingChart"></canvas>
+    </div>
+
+    <p id="chartStatus">اطلاعات نمودار هنوز دریافت نشده است.</p>
+  </section>
+
+  <section class="stats-card">
+    <h2>عملکرد کلی</h2>
+
+    <div class="stats-grid">
+
+      <div class="stat-item">
+        تعداد بازی‌ها
+        <span class="rating-value" id="totalGames">0</span>
+      </div>
+
+      <div class="stat-item">
+        بردها
+        <span class="rating-value" id="wins">0</span>
+      </div>
+
+      <div class="stat-item">
+        باخت‌ها
+        <span class="rating-value" id="losses">0</span>
+      </div>
+
+      <div class="stat-item">
+        مساوی‌ها
+        <span class="rating-value" id="draws">0</span>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="stats-card">
+    <h2>عملکرد روزانه</h2>
+
+    <div id="dailyPerformance">
+      <p>اطلاعات عملکرد روزانه پس از اتصال به سامانه نمایش داده می‌شود.</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="/js/profile.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مسابقه شطرنج آنلاین</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .game-layout {
+      max-width: 1000px;
+      margin: 25px auto;
+      padding: 15px;
+      display: grid;
+      grid-template-columns: minmax(280px, 620px) minmax(220px, 1fr);
+      gap: 20px;
+    }
+
+    .board-area, .game-info {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .player-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      background: var(--panel-light);
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+
+    .clock {
+      font-size: 22px;
+      font-weight: bold;
+      direction: ltr;
+      color: var(--accent);
+    }
+
+    .chess-board {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      width: 100%;
+      aspect-ratio: 1;
+      border: 5px solid #383d48;
+      overflow: hidden;
+    }
+
+    .square {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: clamp(22px, 5vw, 48px);
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+
+    .light-square { background: #eeeed2; color: #222; }
+    .dark-square { background: #769656; color: #222; }
+
+    .square.selected-square {
+      background: #f6f669;
+    }
+
+    .square.legal-square::after {
+      content: "";
+      width: 22%;
+      height: 22%;
+      border-radius: 50%;
+      background: #2227;
+      position: absolute;
+    }
+
+    .game-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .game-actions button {
+      padding: 12px;
+      background: var(--panel-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .game-actions button:hover {
+      border-color: var(--accent);
+    }
+
+    #gameStatus {
+      color: var(--muted);
+      margin-top: 15px;
+    }
+
+    @media (max-width: 700px) {
+      .game-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/">♟ CHESS</a>
+  <div class="user-actions">
+    <a href="/profile.html">پروفایل</a>
+    <a href="/">بازگشت</a>
+  </div>
+</header>
+
+<main class="game-layout">
+
+  <section class="board-area">
+
+    <div class="player-bar">
+      <strong id="opponentName">حریف</strong>
+      <span class="clock" id="opponentClock">10:00</span>
+    </div>
+
+    <div id="chessBoard" class="chess-board"></div>
+
+    <div class="player-bar">
+      <strong id="myName">شما</strong>
+      <span class="clock" id="myClock">10:00</span>
+    </div>
+
+  </section>
+
+  <aside class="game-info">
+
+    <h2>مسابقه آنلاین</h2>
+
+    <p>شناسه مسابقه:</p>
+    <strong id="gameId">در حال بارگذاری...</strong>
+
+    <div class="game-actions">
+      <button id="resignButton">تسلیم شدن</button>
+      <button id="drawButton">درخواست مساوی</button>
+      <button id="backButton">بازگشت به صفحه اصلی</button>
+    </div>
+
+    <p id="gameStatus">در حال اتصال به مسابقه...</p>
+
+    <h3>حرکت‌ها</h3>
+    <div id="moveHistory"></div>
+
+  </aside>
+
+</main>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/1.4.0/chess.min.js"></script>
+<script src="/js/game.js"></script>
+
+</body>
+</html>
